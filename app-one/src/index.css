@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@micro-fe/shared-ui/styles";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   App One — Blue / Indigo Theme
+   Overrides the shared default (zinc) tokens
+   ============================================ */
+
+:root {
+  --primary: oklch(0.55 0.24 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.55 0.24 262);
+  --sidebar-primary: oklch(0.55 0.24 262);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --chart-1: oklch(0.55 0.24 262);
+  --chart-2: oklch(0.65 0.20 230);
+  --chart-3: oklch(0.50 0.18 290);
+  --chart-4: oklch(0.70 0.15 200);
+  --chart-5: oklch(0.60 0.22 250);
+}
+
+.dark {
+  --primary: oklch(0.70 0.22 262);
+  --primary-foreground: oklch(0.15 0.02 262);
+  --ring: oklch(0.70 0.22 262);
+  --sidebar-primary: oklch(0.70 0.22 262);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --chart-1: oklch(0.70 0.22 262);
+  --chart-2: oklch(0.65 0.20 230);
+  --chart-3: oklch(0.60 0.18 290);
+  --chart-4: oklch(0.75 0.15 200);
+  --chart-5: oklch(0.65 0.22 250);
+}
