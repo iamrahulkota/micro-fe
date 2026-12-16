@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@micro-fe/shared-ui/styles";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The remotes' pages are rendered inside the shell, so Tailwind must scan
+   their sources to generate the utility classes they use. */
+@source "../../app-one/src";
+@source "../../app-two/src";
+
+/* ============================================
+   Per-app themes — scoped to each remote's
+   wrapper (<div data-app="...">), so each app
+   keeps its own accent colour inside the shell.
+   ============================================ */
+
+[data-app="app-one"] {
+  --primary: oklch(0.55 0.24 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.55 0.24 262);
+  --chart-1: oklch(0.55 0.24 262);
+  --chart-2: oklch(0.65 0.20 230);
+  --chart-3: oklch(0.50 0.18 290);
+  --chart-4: oklch(0.70 0.15 200);
+  --chart-5: oklch(0.60 0.22 250);
+}
+.dark [data-app="app-one"] {
+  --primary: oklch(0.70 0.22 262);
+  --primary-foreground: oklch(0.15 0.02 262);
+  --ring: oklch(0.70 0.22 262);
+}
+
+[data-app="app-two"] {
+  --primary: oklch(0.55 0.17 165);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.55 0.17 165);
+  --chart-1: oklch(0.55 0.17 165);
+  --chart-2: oklch(0.65 0.15 140);
+  --chart-3: oklch(0.50 0.12 190);
+  --chart-4: oklch(0.70 0.18 130);
+  --chart-5: oklch(0.60 0.14 175);
+}
+.dark [data-app="app-two"] {
+  --primary: oklch(0.70 0.17 165);
+  --primary-foreground: oklch(0.15 0.04 165);
+  --ring: oklch(0.70 0.17 165);
+}

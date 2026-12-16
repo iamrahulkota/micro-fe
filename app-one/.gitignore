@@ -28,3 +28,6 @@ Thumbs.db
 .cache/
 .vite/
 coverage/
+
+# Module Federation plugin cache
+.mf/

@@ -8,9 +8,19 @@ interface ThemeProviderState {
   resolvedTheme: "dark" | "light";
 }
 
-const ThemeProviderContext = React.createContext<ThemeProviderState | undefined>(
-  undefined
-);
+// In a micro-frontend setup this package can end up bundled more than once
+// (e.g. once in the shell and once in a remote). Keeping the context on a
+// global, Symbol.for-keyed slot makes every copy share ONE context, so a
+// ThemeProvider mounted by the shell is visible to hooks used inside remotes.
+const THEME_CONTEXT_KEY = Symbol.for("@micro-fe/shared-ui/theme-context");
+const globalScope = globalThis as unknown as Record<
+  symbol,
+  React.Context<ThemeProviderState | undefined> | undefined
+>;
+const ThemeProviderContext: React.Context<ThemeProviderState | undefined> =
+  (globalScope[THEME_CONTEXT_KEY] ??= React.createContext<
+    ThemeProviderState | undefined
+  >(undefined));
 
 interface ThemeProviderProps {
   children: React.ReactNode;

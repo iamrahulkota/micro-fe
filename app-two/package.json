@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@micro-fe/shared-ui": "file:../shared-design-system",
     "@hookform/resolvers": "^3.9.1",
+    "@micro-fe/shared-ui": "file:../shared-design-system",
     "@tanstack/react-query": "^5.62.0",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@module-federation/vite": "^1.26.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
